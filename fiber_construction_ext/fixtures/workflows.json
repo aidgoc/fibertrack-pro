@@ -1,0 +1,483 @@
+[
+  {
+    "doctype": "Workflow",
+    "name": "Permit Approval Workflow",
+    "document_type": "Permit",
+    "workflow_name": "Permit Approval Workflow",
+    "is_active": 1,
+    "send_email_alert": 1,
+    "workflow_state_field": "workflow_state",
+    "states": [
+      {
+        "state": "Draft",
+        "doc_status": "0",
+        "allow_edit": "Permit Requestor",
+        "message": "Permit application is being prepared",
+        "next_action_email_template": "Permit Draft Notification",
+        "update_field": "approval_status",
+        "update_value": "Draft"
+      },
+      {
+        "state": "Submitted",
+        "doc_status": "0",
+        "allow_edit": "System Manager",
+        "message": "Permit application has been submitted for review",
+        "next_action_email_template": "Permit Submission Notification",
+        "update_field": "approval_status",
+        "update_value": "Under Review"
+      },
+      {
+        "state": "Under Review",
+        "doc_status": "0",
+        "allow_edit": "Permit Reviewer",
+        "message": "Permit application is being reviewed by the regulatory team",
+        "next_action_email_template": "Permit Review Notification",
+        "update_field": "approval_status",
+        "update_value": "Under Review"
+      },
+      {
+        "state": "Additional Info Required",
+        "doc_status": "0",
+        "allow_edit": "Permit Requestor",
+        "message": "Additional information is required for permit approval",
+        "next_action_email_template": "Permit Additional Info Request",
+        "update_field": "approval_status",
+        "update_value": "Additional Info Required"
+      },
+      {
+        "state": "Manager Approval",
+        "doc_status": "0",
+        "allow_edit": "Permit Manager",
+        "message": "Permit application requires manager approval",
+        "next_action_email_template": "Permit Manager Approval Request",
+        "update_field": "approval_status",
+        "update_value": "Pending Manager Approval"
+      },
+      {
+        "state": "Approved",
+        "doc_status": "1",
+        "allow_edit": "System Manager",
+        "message": "Permit has been approved and is now active",
+        "next_action_email_template": "Permit Approval Notification",
+        "update_field": "approval_status",
+        "update_value": "Approved"
+      },
+      {
+        "state": "Rejected",
+        "doc_status": "2",
+        "allow_edit": "System Manager",
+        "message": "Permit application has been rejected",
+        "next_action_email_template": "Permit Rejection Notification",
+        "update_field": "approval_status",
+        "update_value": "Rejected"
+      },
+      {
+        "state": "Expired",
+        "doc_status": "1",
+        "allow_edit": "System Manager",
+        "message": "Permit has expired and needs renewal",
+        "next_action_email_template": "Permit Expiry Notification",
+        "update_field": "approval_status",
+        "update_value": "Expired"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Draft",
+        "action": "Submit",
+        "next_state": "Submitted",
+        "allowed": "Permit Requestor",
+        "allow_self_approval": 0,
+        "condition": "doc.permit_title and doc.description and doc.start_date and doc.end_date"
+      },
+      {
+        "state": "Submitted",
+        "action": "Start Review",
+        "next_state": "Under Review",
+        "allowed": "Permit Reviewer",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Under Review",
+        "action": "Request Additional Info",
+        "next_state": "Additional Info Required",
+        "allowed": "Permit Reviewer",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Under Review",
+        "action": "Send for Manager Approval",
+        "next_state": "Manager Approval",
+        "allowed": "Permit Reviewer",
+        "allow_self_approval": 0,
+        "condition": "doc.permit_fee > 5000 or doc.urgency == 'Critical'"
+      },
+      {
+        "state": "Under Review",
+        "action": "Approve",
+        "next_state": "Approved",
+        "allowed": "Permit Reviewer",
+        "allow_self_approval": 0,
+        "condition": "doc.permit_fee <= 5000 and doc.urgency != 'Critical'"
+      },
+      {
+        "state": "Under Review",
+        "action": "Reject",
+        "next_state": "Rejected",
+        "allowed": "Permit Reviewer",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Additional Info Required",
+        "action": "Resubmit",
+        "next_state": "Under Review",
+        "allowed": "Permit Requestor",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Manager Approval",
+        "action": "Approve",
+        "next_state": "Approved",
+        "allowed": "Permit Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Manager Approval",
+        "action": "Reject",
+        "next_state": "Rejected",
+        "allowed": "Permit Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Approved",
+        "action": "Mark as Expired",
+        "next_state": "Expired",
+        "allowed": "System Manager",
+        "allow_self_approval": 1,
+        "condition": "frappe.utils.getdate() > frappe.utils.getdate(doc.end_date)"
+      }
+    ]
+  },
+  {
+    "doctype": "Workflow",
+    "name": "Quality Control Workflow",
+    "document_type": "Quality Inspection",
+    "workflow_name": "Quality Control Workflow",
+    "is_active": 1,
+    "send_email_alert": 1,
+    "workflow_state_field": "workflow_state",
+    "states": [
+      {
+        "state": "Draft",
+        "doc_status": "0",
+        "allow_edit": "Quality Inspector",
+        "message": "Quality inspection request is being prepared",
+        "next_action_email_template": "QC Draft Notification",
+        "update_field": "inspection_status",
+        "update_value": "Draft"
+      },
+      {
+        "state": "Requested",
+        "doc_status": "0",
+        "allow_edit": "Quality Inspector",
+        "message": "Quality inspection has been requested",
+        "next_action_email_template": "QC Request Notification",
+        "update_field": "inspection_status",
+        "update_value": "Requested"
+      },
+      {
+        "state": "Scheduled",
+        "doc_status": "0",
+        "allow_edit": "Quality Inspector",
+        "message": "Quality inspection has been scheduled",
+        "next_action_email_template": "QC Schedule Notification",
+        "update_field": "inspection_status",
+        "update_value": "Scheduled"
+      },
+      {
+        "state": "In Progress",
+        "doc_status": "0",
+        "allow_edit": "Quality Inspector",
+        "message": "Quality inspection is currently in progress",
+        "next_action_email_template": "QC In Progress Notification",
+        "update_field": "inspection_status",
+        "update_value": "In Progress"
+      },
+      {
+        "state": "Completed",
+        "doc_status": "1",
+        "allow_edit": "Quality Inspector",
+        "message": "Quality inspection has been completed",
+        "next_action_email_template": "QC Completion Notification",
+        "update_field": "inspection_status",
+        "update_value": "Completed"
+      },
+      {
+        "state": "Passed",
+        "doc_status": "1",
+        "allow_edit": "System Manager",
+        "message": "Quality inspection passed all requirements",
+        "next_action_email_template": "QC Pass Notification",
+        "update_field": "inspection_status",
+        "update_value": "Passed"
+      },
+      {
+        "state": "Failed",
+        "doc_status": "1",
+        "allow_edit": "Quality Inspector",
+        "message": "Quality inspection failed - rework required",
+        "next_action_email_template": "QC Fail Notification",
+        "update_field": "inspection_status",
+        "update_value": "Failed"
+      },
+      {
+        "state": "Re-inspection Required",
+        "doc_status": "0",
+        "allow_edit": "Quality Inspector",
+        "message": "Re-inspection is required after rework",
+        "next_action_email_template": "QC Re-inspection Notification",
+        "update_field": "inspection_status",
+        "update_value": "Re-inspection Required"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Draft",
+        "action": "Request Inspection",
+        "next_state": "Requested",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": "doc.inspection_title and doc.description and doc.inspection_date"
+      },
+      {
+        "state": "Requested",
+        "action": "Schedule",
+        "next_state": "Scheduled",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": "doc.inspector and doc.inspection_date"
+      },
+      {
+        "state": "Scheduled",
+        "action": "Start Inspection",
+        "next_state": "In Progress",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "In Progress",
+        "action": "Complete Inspection",
+        "next_state": "Completed",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": "doc.test_results"
+      },
+      {
+        "state": "Completed",
+        "action": "Mark as Passed",
+        "next_state": "Passed",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": "doc.overall_result == 'Pass'"
+      },
+      {
+        "state": "Completed",
+        "action": "Mark as Failed",
+        "next_state": "Failed",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": "doc.overall_result == 'Fail'"
+      },
+      {
+        "state": "Failed",
+        "action": "Request Re-inspection",
+        "next_state": "Re-inspection Required",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Re-inspection Required",
+        "action": "Schedule Re-inspection",
+        "next_state": "Scheduled",
+        "allowed": "Quality Inspector",
+        "allow_self_approval": 0,
+        "condition": ""
+      }
+    ]
+  },
+  {
+    "doctype": "Workflow",
+    "name": "Project Milestone Workflow",
+    "document_type": "Project",
+    "workflow_name": "Project Milestone Workflow",
+    "is_active": 1,
+    "send_email_alert": 1,
+    "workflow_state_field": "custom_milestone_state",
+    "states": [
+      {
+        "state": "Planning",
+        "doc_status": "0",
+        "allow_edit": "Project Manager",
+        "message": "Project is in planning phase",
+        "next_action_email_template": "Project Planning Notification",
+        "update_field": "status",
+        "update_value": "Open"
+      },
+      {
+        "state": "Design Phase",
+        "doc_status": "0",
+        "allow_edit": "Project Manager",
+        "message": "Project is in design and engineering phase",
+        "next_action_email_template": "Project Design Notification",
+        "update_field": "status",
+        "update_value": "Open"
+      },
+      {
+        "state": "Permits Pending",
+        "doc_status": "0",
+        "allow_edit": "Project Manager",
+        "message": "Waiting for permits and approvals",
+        "next_action_email_template": "Project Permits Notification",
+        "update_field": "status",
+        "update_value": "Open"
+      },
+      {
+        "state": "Construction",
+        "doc_status": "0",
+        "allow_edit": "Project Manager",
+        "message": "Project construction is in progress",
+        "next_action_email_template": "Project Construction Notification",
+        "update_field": "status",
+        "update_value": "Working"
+      },
+      {
+        "state": "Testing",
+        "doc_status": "0",
+        "allow_edit": "Project Manager",
+        "message": "Project is in testing and commissioning phase",
+        "next_action_email_template": "Project Testing Notification",
+        "update_field": "status",
+        "update_value": "Working"
+      },
+      {
+        "state": "Completed",
+        "doc_status": "1",
+        "allow_edit": "System Manager",
+        "message": "Project has been completed successfully",
+        "next_action_email_template": "Project Completion Notification",
+        "update_field": "status",
+        "update_value": "Completed"
+      },
+      {
+        "state": "On Hold",
+        "doc_status": "0",
+        "allow_edit": "Project Manager",
+        "message": "Project has been put on hold",
+        "next_action_email_template": "Project Hold Notification",
+        "update_field": "status",
+        "update_value": "On Hold"
+      },
+      {
+        "state": "Cancelled",
+        "doc_status": "2",
+        "allow_edit": "System Manager",
+        "message": "Project has been cancelled",
+        "next_action_email_template": "Project Cancellation Notification",
+        "update_field": "status",
+        "update_value": "Cancelled"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Planning",
+        "action": "Start Design",
+        "next_state": "Design Phase",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": "doc.expected_start_date and doc.expected_end_date"
+      },
+      {
+        "state": "Design Phase",
+        "action": "Submit for Permits",
+        "next_state": "Permits Pending",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": "doc.custom_design_completion >= 90"
+      },
+      {
+        "state": "Permits Pending",
+        "action": "Start Construction",
+        "next_state": "Construction",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": "doc.custom_permits_approved >= 80"
+      },
+      {
+        "state": "Construction",
+        "action": "Start Testing",
+        "next_state": "Testing",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": "doc.percent_complete >= 95"
+      },
+      {
+        "state": "Testing",
+        "action": "Complete Project",
+        "next_state": "Completed",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": "doc.custom_testing_completion >= 100"
+      },
+      {
+        "state": "Planning",
+        "action": "Put on Hold",
+        "next_state": "On Hold",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Design Phase",
+        "action": "Put on Hold",
+        "next_state": "On Hold",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Construction",
+        "action": "Put on Hold",
+        "next_state": "On Hold",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "On Hold",
+        "action": "Resume",
+        "next_state": "Construction",
+        "allowed": "Project Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      },
+      {
+        "state": "Planning",
+        "action": "Cancel",
+        "next_state": "Cancelled",
+        "allowed": "System Manager",
+        "allow_self_approval": 0,
+        "condition": ""
+      }
+    ]
+  }
+]
+
+

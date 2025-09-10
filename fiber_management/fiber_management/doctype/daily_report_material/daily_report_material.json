@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "material_name",
+  "material_type",
+  "column_break_1",
+  "quantity_used",
+  "unit_of_measure",
+  "cost_per_unit",
+  "total_cost"
+ ],
+ "fields": [
+  {
+   "fieldname": "material_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Material Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "material_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Material Type",
+   "options": "Fiber Optic Cable\nConduit\nFittings\nSplice Closures\nTermination Equipment\nTools\nSafety Equipment\nOther"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quantity_used",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity Used",
+   "precision": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_of_measure",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Cost per Unit"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Cost",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Daily Report Material",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "material_name",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
+
+

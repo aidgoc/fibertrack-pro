@@ -1,0 +1,416 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-01-01 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "route_name",
+  "project",
+  "route_type",
+  "column_break_1",
+  "status",
+  "priority",
+  "installation_method",
+  "section_break_1",
+  "route_description",
+  "section_break_2",
+  "start_location",
+  "start_latitude",
+  "start_longitude",
+  "column_break_2",
+  "end_location",
+  "end_latitude",
+  "end_longitude",
+  "section_break_3",
+  "waypoints",
+  "section_break_4",
+  "total_length",
+  "cable_type",
+  "fiber_count",
+  "column_break_3",
+  "depth_requirements",
+  "conduit_type",
+  "conduit_size",
+  "section_break_5",
+  "estimated_cost",
+  "actual_cost",
+  "currency",
+  "column_break_4",
+  "planned_start_date",
+  "planned_end_date",
+  "actual_completion_date",
+  "section_break_6",
+  "permits_required",
+  "environmental_considerations",
+  "column_break_5",
+  "contractor",
+  "supervisor",
+  "crew_assigned",
+  "section_break_7",
+  "route_photos",
+  "section_break_8",
+  "technical_specifications",
+  "installation_notes",
+  "section_break_9",
+  "created_by",
+  "created_date",
+  "modified_by",
+  "modified_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "ROUTE-.YYYY.-\nFIB-R-.YYYY.-\nCBL-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "route_name",
+   "fieldtype": "Data",
+   "label": "Route Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "route_type",
+   "fieldtype": "Select",
+   "label": "Route Type",
+   "options": "Backbone\nDistribution\nAccess\nLast Mile\nRing\nSpur\nOther"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Planned\nSurveyed\nPermitted\nUnder Construction\nCompleted\nTesting\nActive\nMaintenance\nDecommissioned",
+   "reqd": 1,
+   "default": "Planned"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "installation_method",
+   "fieldtype": "Select",
+   "label": "Installation Method",
+   "options": "Trenching\nDirectional Drilling\nAerial\nDuct Installation\nMicrotrenching\nBoring\nOther"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Route Description"
+  },
+  {
+   "fieldname": "route_description",
+   "fieldtype": "Text Editor",
+   "label": "Route Description"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Start & End Points"
+  },
+  {
+   "fieldname": "start_location",
+   "fieldtype": "Small Text",
+   "label": "Start Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_latitude",
+   "fieldtype": "Float",
+   "label": "Start Latitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "start_longitude",
+   "fieldtype": "Float",
+   "label": "Start Longitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "end_location",
+   "fieldtype": "Small Text",
+   "label": "End Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_latitude",
+   "fieldtype": "Float",
+   "label": "End Latitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "end_longitude",
+   "fieldtype": "Float",
+   "label": "End Longitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Route Waypoints"
+  },
+  {
+   "fieldname": "waypoints",
+   "fieldtype": "Table",
+   "label": "Waypoints",
+   "options": "Route Waypoint"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Technical Specifications"
+  },
+  {
+   "fieldname": "total_length",
+   "fieldtype": "Float",
+   "label": "Total Length (km)",
+   "precision": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "cable_type",
+   "fieldtype": "Select",
+   "label": "Cable Type",
+   "options": "Single Mode\nMulti Mode\nHybrid\nArmored Fiber\nLoose Tube\nTight Buffer\nRibbon Fiber\nOther"
+  },
+  {
+   "fieldname": "fiber_count",
+   "fieldtype": "Int",
+   "label": "Fiber Count"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "depth_requirements",
+   "fieldtype": "Float",
+   "label": "Burial Depth (meters)",
+   "precision": 2
+  },
+  {
+   "fieldname": "conduit_type",
+   "fieldtype": "Select",
+   "label": "Conduit Type",
+   "options": "HDPE\nPVC\nSteel\nConcrete\nDirect Burial\nNo Conduit\nOther"
+  },
+  {
+   "fieldname": "conduit_size",
+   "fieldtype": "Data",
+   "label": "Conduit Size (mm)"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Cost & Timeline"
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "default": "USD"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_start_date",
+   "fieldtype": "Date",
+   "label": "Planned Start Date"
+  },
+  {
+   "fieldname": "planned_end_date",
+   "fieldtype": "Date",
+   "label": "Planned End Date"
+  },
+  {
+   "fieldname": "actual_completion_date",
+   "fieldtype": "Date",
+   "label": "Actual Completion Date"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Regulatory & Environmental"
+  },
+  {
+   "fieldname": "permits_required",
+   "fieldtype": "Small Text",
+   "label": "Permits Required"
+  },
+  {
+   "fieldname": "environmental_considerations",
+   "fieldtype": "Text",
+   "label": "Environmental Considerations"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contractor",
+   "fieldtype": "Data",
+   "label": "Contractor"
+  },
+  {
+   "fieldname": "supervisor",
+   "fieldtype": "Link",
+   "label": "Supervisor",
+   "options": "User"
+  },
+  {
+   "fieldname": "crew_assigned",
+   "fieldtype": "Link",
+   "label": "Crew Assigned",
+   "options": "Crew Member"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Route Photos"
+  },
+  {
+   "fieldname": "route_photos",
+   "fieldtype": "Table",
+   "label": "Route Photos",
+   "options": "Route Photo"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "fieldname": "technical_specifications",
+   "fieldtype": "Text Editor",
+   "label": "Technical Specifications"
+  },
+  {
+   "fieldname": "installation_notes",
+   "fieldtype": "Text Editor",
+   "label": "Installation Notes"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "System Information"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_date",
+   "fieldtype": "Datetime",
+   "label": "Created Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_by",
+   "fieldtype": "Link",
+   "label": "Modified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_date",
+   "fieldtype": "Datetime",
+   "label": "Modified Date",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Fiber Route",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Project Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "write": 1
+  }
+ ],
+ "search_fields": "route_name,project,status,route_type",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "route_name",
+ "track_changes": 1
+}
+
+

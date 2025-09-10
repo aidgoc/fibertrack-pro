@@ -1,0 +1,281 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-01-01 12:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "splice_name",
+  "splice_type",
+  "column_break_4",
+  "project",
+  "route",
+  "status",
+  "section_break_8",
+  "latitude",
+  "longitude",
+  "column_break_11",
+  "elevation",
+  "installation_depth",
+  "section_break_14",
+  "fiber_count",
+  "splice_loss",
+  "column_break_17",
+  "splice_method",
+  "enclosure_type",
+  "section_break_20",
+  "installation_date",
+  "tested_date",
+  "column_break_23",
+  "installer",
+  "tester",
+  "section_break_26",
+  "incoming_cable",
+  "outgoing_cable",
+  "column_break_29",
+  "equipment_used",
+  "section_break_31",
+  "test_results",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "SPLICE-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "splice_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Splice Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "splice_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Splice Type",
+   "options": "\nMechanical\nFusion\nConnector\nBranching\nTap\nCoupler",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Link",
+   "label": "Route",
+   "options": "Fiber Route"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nPlanned\nIn Progress\nCompleted\nTested\nFailed\nRework Required"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "8",
+   "reqd": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "8",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "elevation",
+   "fieldtype": "Float",
+   "label": "Elevation (m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "installation_depth",
+   "fieldtype": "Float",
+   "label": "Installation Depth (m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Splice Details"
+  },
+  {
+   "fieldname": "fiber_count",
+   "fieldtype": "Int",
+   "label": "Fiber Count",
+   "reqd": 1
+  },
+  {
+   "fieldname": "splice_loss",
+   "fieldtype": "Float",
+   "label": "Splice Loss (dB)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "splice_method",
+   "fieldtype": "Select",
+   "label": "Splice Method",
+   "options": "\nSingle Fiber\nRibbon\nMass Fusion\nMechanical"
+  },
+  {
+   "fieldname": "enclosure_type",
+   "fieldtype": "Select",
+   "label": "Enclosure Type",
+   "options": "\nInline\nClosure\nTerminal\nPedestal\nHandhole\nVault"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Installation & Testing"
+  },
+  {
+   "fieldname": "installation_date",
+   "fieldtype": "Date",
+   "label": "Installation Date"
+  },
+  {
+   "fieldname": "tested_date",
+   "fieldtype": "Date",
+   "label": "Tested Date"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "installer",
+   "fieldtype": "Link",
+   "label": "Installer",
+   "options": "User"
+  },
+  {
+   "fieldname": "tester",
+   "fieldtype": "Link",
+   "label": "Tester",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break",
+   "label": "Cable Information"
+  },
+  {
+   "fieldname": "incoming_cable",
+   "fieldtype": "Data",
+   "label": "Incoming Cable"
+  },
+  {
+   "fieldname": "outgoing_cable",
+   "fieldtype": "Data",
+   "label": "Outgoing Cable"
+  },
+  {
+   "fieldname": "column_break_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "equipment_used",
+   "fieldtype": "Small Text",
+   "label": "Equipment Used"
+  },
+  {
+   "fieldname": "section_break_31",
+   "fieldtype": "Section Break",
+   "label": "Test Results & Notes"
+  },
+  {
+   "fieldname": "test_results",
+   "fieldtype": "Long Text",
+   "label": "Test Results"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Long Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Construction Ext",
+ "name": "Splice Point",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fiber Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fiber Technician",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+
+

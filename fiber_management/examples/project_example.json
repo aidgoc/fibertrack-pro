@@ -1,0 +1,44 @@
+{
+  "project_name": "Metro Fiber Network Phase 1",
+  "project_type": "Fiber Installation",
+  "status": "In Progress",
+  "priority": "High",
+  "start_date": "2024-01-15",
+  "expected_end_date": "2024-04-15",
+  "project_description": "Installation of fiber optic network covering downtown metro area with 48-fiber single mode cables",
+  "customer": "Metro City Government",
+  "project_manager": "administrator",
+  "location": {
+    "project_address": "Downtown Metro Area, Main Street to 5th Avenue",
+    "city": "Metro City",
+    "state": "California",
+    "postal_code": "90210",
+    "country": "United States",
+    "latitude": 40.7128,
+    "longitude": -74.0060
+  },
+  "technical_specifications": {
+    "total_fiber_length": 25.5,
+    "fiber_type": "Single Mode",
+    "cable_specifications": "48 Fiber Single Mode OS2, Armored",
+    "cable_type": "Underground"
+  },
+  "financial": {
+    "budget": 250000,
+    "currency": "USD",
+    "billing_method": "Milestone Based",
+    "invoice_frequency": "Monthly"
+  },
+  "project_photos": [
+    {
+      "photo_title": "Site Survey - Main Street",
+      "photo_description": "Initial site conditions along Main Street corridor",
+      "photo_category": "Before Work",
+      "photo_date": "2024-01-10T09:00:00",
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    }
+  ]
+}
+
+

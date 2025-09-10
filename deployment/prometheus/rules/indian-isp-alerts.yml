@@ -1,0 +1,261 @@
+# indian-isp-alerts.yml - Alert rules for Indian ISP operations
+groups:
+  - name: indian-isp-infrastructure
+    rules:
+      # High CPU usage alert
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+          team: infrastructure
+          region: india
+        annotations:
+          summary: "High CPU usage detected on {{ $labels.instance }}"
+          description: "CPU usage is above 80% for more than 5 minutes on {{ $labels.instance }}. Current value: {{ $value }}%"
+          runbook_url: "https://docs.yourispname.com/runbooks/high-cpu"
+
+      # High memory usage alert
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          team: infrastructure
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is above 85% on {{ $labels.instance }}. Current value: {{ $value }}%"
+
+      # Disk space alert (critical for Indian compliance - 7 year retention)
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_size_bytes{fstype!="tmpfs"} - node_filesystem_free_bytes{fstype!="tmpfs"}) / node_filesystem_size_bytes{fstype!="tmpfs"} * 100 > 85
+        for: 10m
+        labels:
+          severity: critical
+          team: infrastructure
+        annotations:
+          summary: "Disk space low on {{ $labels.instance }}"
+          description: "Disk usage is above 85% on {{ $labels.instance }} ({{ $labels.mountpoint }}). Current value: {{ $value }}%"
+          action_required: "Free up disk space or add more storage to maintain compliance retention"
+
+      # Service down alert
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: sre
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "Service {{ $labels.job }} on instance {{ $labels.instance }} is down for more than 1 minute"
+
+  - name: indian-isp-application
+    rules:
+      # Frappe application response time
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          team: application
+        annotations:
+          summary: "High response time for Frappe application"
+          description: "95th percentile response time is above 2 seconds. Current value: {{ $value }}s"
+
+      # Database connection issues
+      - alert: DatabaseConnectionHigh
+        expr: mysql_global_status_threads_connected / mysql_global_variables_max_connections * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          team: database
+        annotations:
+          summary: "High database connections"
+          description: "Database connections are above 80% of maximum. Current: {{ $value }}%"
+
+      # Failed login attempts (security for Indian ISPs)
+      - alert: HighFailedLogins
+        expr: increase(failed_login_attempts_total[5m]) > 50
+        for: 1m
+        labels:
+          severity: critical
+          team: security
+          compliance: cert-in
+        annotations:
+          summary: "High number of failed login attempts"
+          description: "More than 50 failed login attempts in the last 5 minutes. Possible security breach."
+          action_required: "Investigate immediately for security compliance"
+
+      # Permit expiry alerts (regulatory compliance)
+      - alert: PermitsExpiring
+        expr: permits_expiring_7_days > 5
+        for: 1h
+        labels:
+          severity: warning
+          team: compliance
+          type: regulatory
+        annotations:
+          summary: "Multiple permits expiring soon"
+          description: "{{ $value }} permits are expiring within 7 days"
+          action_required: "Review and renew permits to maintain regulatory compliance"
+
+      # Quality inspection failures
+      - alert: QualityInspectionFailures
+        expr: quality_inspection_failure_rate > 0.15
+        for: 30m
+        labels:
+          severity: critical
+          team: quality
+        annotations:
+          summary: "High quality inspection failure rate"
+          description: "Quality inspection failure rate is {{ $value | humanizePercentage }}. Industry standard is below 10%"
+
+  - name: indian-isp-network
+    rules:
+      # Network bandwidth utilization
+      - alert: HighBandwidthUtilization
+        expr: rate(node_network_receive_bytes_total[5m]) + rate(node_network_transmit_bytes_total[5m]) > 800000000  # 800 Mbps
+        for: 10m
+        labels:
+          severity: warning
+          team: network
+        annotations:
+          summary: "High network bandwidth utilization"
+          description: "Network bandwidth utilization is high on {{ $labels.instance }}. Current: {{ $value | humanize }}bps"
+
+      # Internet connectivity issues (critical for ISPs)
+      - alert: InternetConnectivityIssue
+        expr: probe_success{job="blackbox"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: network
+          customer_impact: high
+        annotations:
+          summary: "Internet connectivity issue detected"
+          description: "Cannot reach {{ $labels.instance }} from external monitoring"
+          action_required: "Check ISP uplinks and routing immediately"
+
+      # DNS resolution issues
+      - alert: DNSResolutionSlow
+        expr: probe_dns_lookup_time_seconds > 1
+        for: 5m
+        labels:
+          severity: warning
+          team: network
+        annotations:
+          summary: "Slow DNS resolution"
+          description: "DNS resolution time is {{ $value }}s for {{ $labels.instance }}"
+
+  - name: indian-isp-business
+    rules:
+      # Project overdue alert
+      - alert: ProjectsOverdue
+        expr: projects_overdue_count > 3
+        for: 1h
+        labels:
+          severity: warning
+          team: project-management
+        annotations:
+          summary: "Multiple projects are overdue"
+          description: "{{ $value }} projects are past their expected completion date"
+
+      # Revenue impact alert
+      - alert: HighRevenueImpactIncidents
+        expr: revenue_impact_incidents_24h > 2
+        for: 1h
+        labels:
+          severity: critical
+          team: management
+        annotations:
+          summary: "High revenue impact incidents"
+          description: "{{ $value }} revenue-impacting incidents in the last 24 hours"
+
+      # SLA violation alert
+      - alert: SLAViolation
+        expr: sla_compliance_percentage < 99.5
+        for: 1h
+        labels:
+          severity: critical
+          team: operations
+          customer_impact: high
+        annotations:
+          summary: "SLA compliance below target"
+          description: "SLA compliance is {{ $value }}%. Target is 99.5%"
+
+  - name: indian-isp-security
+    rules:
+      # Suspicious activity (CERT-In compliance)
+      - alert: SuspiciousLoginActivity
+        expr: increase(login_attempts_from_foreign_ip[1h]) > 10
+        for: 1m
+        labels:
+          severity: critical
+          team: security
+          compliance: cert-in
+        annotations:
+          summary: "Suspicious login activity from foreign IPs"
+          description: "{{ $value }} login attempts from foreign IP addresses in the last hour"
+          action_required: "Investigate for potential security breach as per CERT-In guidelines"
+
+      # SSL certificate expiry
+      - alert: SSLCertificateExpiring
+        expr: probe_ssl_earliest_cert_expiry - time() < 7 * 24 * 3600  # 7 days
+        for: 1h
+        labels:
+          severity: warning
+          team: infrastructure
+        annotations:
+          summary: "SSL certificate expiring soon"
+          description: "SSL certificate for {{ $labels.instance }} expires in {{ $value | humanizeDuration }}"
+
+      # Backup failure alert
+      - alert: BackupFailure
+        expr: time() - last_successful_backup_timestamp > 86400  # 24 hours
+        for: 1h
+        labels:
+          severity: critical
+          team: infrastructure
+          compliance: data-protection
+        annotations:
+          summary: "Backup has not completed successfully"
+          description: "Last successful backup was {{ $value | humanizeDuration }} ago"
+          action_required: "Critical for Indian data protection compliance"
+
+  - name: indian-isp-customer-experience
+    rules:
+      # Customer complaint rate
+      - alert: HighCustomerComplaintRate
+        expr: customer_complaints_24h > 10
+        for: 2h
+        labels:
+          severity: warning
+          team: customer-service
+        annotations:
+          summary: "High customer complaint rate"
+          description: "{{ $value }} customer complaints in the last 24 hours"
+
+      # Service installation delays
+      - alert: ServiceInstallationDelays
+        expr: avg_installation_delay_days > 7
+        for: 4h
+        labels:
+          severity: warning
+          team: field-operations
+        annotations:
+          summary: "Service installation delays"
+          description: "Average installation delay is {{ $value }} days. Target is under 7 days"
+
+      # Network performance degradation
+      - alert: NetworkPerformanceDegradation
+        expr: avg_customer_speed_mbps < 80  # Assuming 100 Mbps baseline
+        for: 30m
+        labels:
+          severity: warning
+          team: network
+          customer_impact: medium
+        annotations:
+          summary: "Network performance degradation detected"
+          description: "Average customer speed is {{ $value }} Mbps, below expected performance"
+
+

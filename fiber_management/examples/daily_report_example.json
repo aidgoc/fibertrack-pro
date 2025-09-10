@@ -1,0 +1,145 @@
+{
+  "report_date": "2024-01-25",
+  "project": "PROJ-2024-001",
+  "fiber_route": "ROUTE-2024-001",
+  "reporting_person": "john.supervisor@company.com",
+  "shift": "Day Shift",
+  "weather_conditions": "Clear",
+  "work_summary": "Continued trenching operations along Main Street. Completed 250 meters of trenching and began conduit installation.",
+  "crew_information": {
+    "crew_members_present": [
+      {
+        "crew_member": "CREW-2024-001",
+        "crew_role": "Crew Leader",
+        "hours_worked": 8.0,
+        "overtime_hours": 0.0,
+        "performance_rating": "Excellent"
+      },
+      {
+        "crew_member": "CREW-2024-002", 
+        "crew_role": "Fiber Technician",
+        "hours_worked": 8.0,
+        "overtime_hours": 0.0,
+        "performance_rating": "Good"
+      },
+      {
+        "crew_member": "CREW-2024-003",
+        "crew_role": "Equipment Operator",
+        "hours_worked": 7.5,
+        "overtime_hours": 0.0,
+        "performance_rating": "Good"
+      }
+    ]
+  },
+  "activities_completed": [
+    {
+      "activity_name": "Trenching Operations",
+      "activity_type": "Trenching",
+      "start_time": "08:00",
+      "end_time": "12:00",
+      "duration": 4.0,
+      "activity_description": "Excavated 250m trench along Main Street from sta. 0+500 to 0+750",
+      "completion_status": "Completed",
+      "quality_rating": "Excellent"
+    },
+    {
+      "activity_name": "Conduit Installation",
+      "activity_type": "Cable Installation",
+      "start_time": "13:00",
+      "end_time": "16:30",
+      "duration": 3.5,
+      "activity_description": "Installed HDPE conduit in completed trench sections",
+      "completion_status": "In Progress",
+      "quality_rating": "Good"
+    }
+  ],
+  "progress_metrics": {
+    "total_fiber_installed": 0.0,
+    "total_distance_covered": 0.25,
+    "hours_worked": 23.5,
+    "overtime_hours": 0.0,
+    "completion_percentage": 15.0
+  },
+  "materials_used": [
+    {
+      "material_name": "HDPE Conduit 100mm",
+      "material_type": "Conduit",
+      "quantity_used": 250.0,
+      "unit_of_measure": "meters",
+      "cost_per_unit": 12.50,
+      "total_cost": 3125.00
+    },
+    {
+      "material_name": "Warning Tape",
+      "material_type": "Safety Equipment",
+      "quantity_used": 250.0,
+      "unit_of_measure": "meters",
+      "cost_per_unit": 1.25,
+      "total_cost": 312.50
+    }
+  ],
+  "equipment_used": [
+    {
+      "equipment_name": "Trenching Machine TM-200",
+      "equipment_type": "Trencher",
+      "hours_used": 4.0,
+      "operator": "CREW-2024-003",
+      "condition_status": "Good",
+      "equipment_notes": "Normal operation, scheduled maintenance due next week"
+    },
+    {
+      "equipment_name": "Excavator EX-450",
+      "equipment_type": "Excavator", 
+      "hours_used": 3.5,
+      "operator": "CREW-2024-003",
+      "condition_status": "Excellent"
+    }
+  ],
+  "weather_details": {
+    "temperature": "22°C",
+    "humidity": 65,
+    "wind_speed": "10 km/h",
+    "visibility": "10+ km",
+    "precipitation": "0 mm",
+    "work_impact": "No Impact"
+  },
+  "safety_quality": {
+    "safety_incidents": [],
+    "environmental_observations": "No environmental concerns observed. Proper erosion control measures in place.",
+    "quality_checks_performed": "Trench depth verification, conduit grade checking, proper backfill compaction",
+    "issues_encountered": "Minor delay due to unmarked utility line requiring additional locates",
+    "delays_experienced": "30 minutes delay for utility location verification"
+  },
+  "next_day_planning": {
+    "next_day_plan": "Continue conduit installation and begin fiber cable pulling in completed sections",
+    "required_materials": "Fiber optic cable (500m), pulling tape, cable lubricant",
+    "required_equipment": "Cable pulling winch, OTDR testing equipment",
+    "crew_requirements": "Same crew plus additional fiber splicer",
+    "special_instructions": "Coordinate with utility company for final clearance on unmarked line",
+    "anticipated_challenges": "Potential weather delays - rain forecast for afternoon"
+  },
+  "photos_taken": [
+    {
+      "photo_title": "Completed Trench Section",
+      "photo_description": "250m trench section completed with proper depth and grade",
+      "photo_time": "12:00",
+      "latitude": 40.7132,
+      "longitude": -74.0056,
+      "photo_category": "Work Progress"
+    },
+    {
+      "photo_title": "Conduit Installation",
+      "photo_description": "HDPE conduit installation in progress",
+      "photo_time": "15:30",
+      "latitude": 40.7134,
+      "longitude": -74.0055,
+      "photo_category": "Work Progress"
+    }
+  ],
+  "management_notes": {
+    "supervisor_notes": "Good progress today despite minor utility delay. Crew worked efficiently and maintained high safety standards.",
+    "management_attention": "Need to coordinate better with utility companies for future sections to avoid similar delays."
+  }
+}
+
+

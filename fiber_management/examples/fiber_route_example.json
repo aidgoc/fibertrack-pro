@@ -1,0 +1,63 @@
+{
+  "route_name": "Main Street Backbone Route",
+  "project": "PROJ-2024-001",
+  "route_type": "Backbone",
+  "status": "Under Construction",
+  "priority": "High",
+  "installation_method": "Trenching",
+  "route_description": "Primary fiber backbone connecting Central Office to Distribution Hub A along Main Street",
+  "start_location": "Central Office Building, 123 Main Street",
+  "start_latitude": 40.7128,
+  "start_longitude": -74.0060,
+  "end_location": "Distribution Hub A, 789 5th Avenue",
+  "end_latitude": 40.7140,
+  "end_longitude": -74.0050,
+  "technical_specifications": {
+    "total_length": 2.5,
+    "cable_type": "Single Mode",
+    "fiber_count": 48,
+    "depth_requirements": 1.2,
+    "conduit_type": "HDPE",
+    "conduit_size": "100mm"
+  },
+  "cost_timeline": {
+    "estimated_cost": 50000,
+    "currency": "USD",
+    "planned_start_date": "2024-01-20",
+    "planned_end_date": "2024-02-20"
+  },
+  "regulatory": {
+    "permits_required": "Excavation permit, Traffic control permit, Environmental clearance",
+    "environmental_considerations": "Underground utilities crossing at 3 locations, minimize impact on local businesses"
+  },
+  "team": {
+    "contractor": "Metro Fiber Solutions Inc.",
+    "supervisor": "john.supervisor@company.com",
+    "crew_assigned": "CREW-2024-001"
+  },
+  "waypoints": [
+    {
+      "waypoint_name": "Utility Crossing Point 1",
+      "waypoint_type": "Obstacle",
+      "sequence_number": 1,
+      "distance_from_start": 0.5,
+      "latitude": 40.7130,
+      "longitude": -74.0058,
+      "waypoint_description": "Major utility crossing - gas and water lines",
+      "access_method": "Road Access",
+      "special_requirements": "Requires hand digging and utility locates"
+    },
+    {
+      "waypoint_name": "Mid-route Splice Point",
+      "waypoint_type": "Splice Point", 
+      "sequence_number": 2,
+      "distance_from_start": 1.25,
+      "latitude": 40.7135,
+      "longitude": -74.0054,
+      "waypoint_description": "Planned splice location for route optimization",
+      "access_method": "Road Access"
+    }
+  ]
+}
+
+

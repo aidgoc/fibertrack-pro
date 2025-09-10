@@ -1,0 +1,221 @@
+[
+  {
+    "doctype": "Notification",
+    "name": "Permit Approval Required",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Immediately",
+    "event": "Custom",
+    "method": "fiber_construction_ext.automation.permit_notifications.permit_approval_required",
+    "document_type": "Permit",
+    "subject": "Permit Approval Required: {{ doc.permit_title }}",
+    "message": "Dear {{ frappe.utils.get_fullname(doc.requested_by) }},\n\nYour permit application \"{{ doc.permit_title }}\" ({{ doc.name }}) requires approval.\n\n**Project:** {{ doc.project_name }}\n**Type:** {{ doc.permit_type }}\n**Urgency:** {{ doc.urgency }}\n**Start Date:** {{ frappe.utils.formatdate(doc.start_date) }}\n**End Date:** {{ frappe.utils.formatdate(doc.end_date) }}\n\n**Description:**\n{{ doc.description }}\n\nPlease review and take appropriate action.\n\n**View Permit:** {{ frappe.utils.get_url() }}/app/permit/{{ doc.name }}\n\nBest regards,\nFiber Construction Team",
+    "recipients": [
+      {
+        "receiver_by_document_field": "requested_by"
+      },
+      {
+        "receiver_by_role": "Permit Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "doc.approval_status == 'Pending Manager Approval'",
+    "property_value": "",
+    "value_changed": ""
+  },
+  {
+    "doctype": "Notification",
+    "name": "Permit Approved",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Immediately",
+    "event": "Value Change",
+    "document_type": "Permit",
+    "subject": "Permit Approved: {{ doc.permit_title }}",
+    "message": "Dear {{ frappe.utils.get_fullname(doc.requested_by) }},\n\nGreat news! Your permit application \"{{ doc.permit_title }}\" ({{ doc.name }}) has been **APPROVED**.\n\n**Project:** {{ doc.project_name }}\n**Type:** {{ doc.permit_type }}\n**Valid From:** {{ frappe.utils.formatdate(doc.start_date) }}\n**Valid Until:** {{ frappe.utils.formatdate(doc.end_date) }}\n**Approved By:** {{ frappe.utils.get_fullname(doc.approved_by) }}\n**Approval Date:** {{ frappe.utils.formatdate(doc.approval_date) }}\n\n{% if doc.permit_fee > 0 %}\n**Permit Fee:** ${{ '{:,.2f}'.format(doc.permit_fee) }}\n{% endif %}\n\n**Important Notes:**\n- Please ensure all permit conditions are followed\n- Keep a copy of this permit on-site during construction\n- Contact us if you need any clarifications\n\n**View Permit:** {{ frappe.utils.get_url() }}/app/permit/{{ doc.name }}\n\nBest regards,\nRegulatory Affairs Team",
+    "recipients": [
+      {
+        "receiver_by_document_field": "requested_by"
+      },
+      {
+        "receiver_by_document_field": "project_manager"
+      },
+      {
+        "receiver_by_role": "Fiber Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "",
+    "property_value": "approval_status",
+    "value_changed": "Approved"
+  },
+  {
+    "doctype": "Notification",
+    "name": "Permit Rejected",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Immediately",
+    "event": "Value Change",
+    "document_type": "Permit",
+    "subject": "Permit Rejected: {{ doc.permit_title }}",
+    "message": "Dear {{ frappe.utils.get_fullname(doc.requested_by) }},\n\nWe regret to inform you that your permit application \"{{ doc.permit_title }}\" ({{ doc.name }}) has been **REJECTED**.\n\n**Project:** {{ doc.project_name }}\n**Type:** {{ doc.permit_type }}\n**Reviewed By:** {{ frappe.utils.get_fullname(doc.reviewed_by) }}\n**Review Date:** {{ frappe.utils.formatdate(doc.review_date) }}\n\n{% if doc.rejection_reason %}\n**Reason for Rejection:**\n{{ doc.rejection_reason }}\n{% endif %}\n\n**Next Steps:**\n1. Review the rejection reason carefully\n2. Address the issues mentioned\n3. Resubmit your application with corrections\n4. Contact our team if you need clarification\n\n**Contact Information:**\n- Email: permits@fibertech.com\n- Phone: (555) 123-4567\n\n**View Permit:** {{ frappe.utils.get_url() }}/app/permit/{{ doc.name }}\n\nBest regards,\nRegulatory Affairs Team",
+    "recipients": [
+      {
+        "receiver_by_document_field": "requested_by"
+      },
+      {
+        "receiver_by_document_field": "project_manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "",
+    "property_value": "approval_status",
+    "value_changed": "Rejected"
+  },
+  {
+    "doctype": "Notification",
+    "name": "Permit Expiry Warning",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Daily",
+    "event": "Custom",
+    "method": "fiber_construction_ext.automation.permit_notifications.permit_expiry_warning",
+    "document_type": "Permit",
+    "subject": "Permit Expiry Warning: {{ doc.permit_title }}",
+    "message": "Dear {{ frappe.utils.get_fullname(doc.requested_by) }},\n\n⚠️ **IMPORTANT: Your permit is expiring soon!**\n\nPermit \"{{ doc.permit_title }}\" ({{ doc.name }}) will expire in {{ (frappe.utils.date_diff(doc.end_date, frappe.utils.today())) }} days.\n\n**Project:** {{ doc.project_name }}\n**Type:** {{ doc.permit_type }}\n**Expiry Date:** {{ frappe.utils.formatdate(doc.end_date) }}\n\n**Action Required:**\n{% if frappe.utils.date_diff(doc.end_date, frappe.utils.today()) <= 7 %}\n🚨 **URGENT:** This permit expires in {{ frappe.utils.date_diff(doc.end_date, frappe.utils.today()) }} days!\n{% else %}\n📅 Please plan for permit renewal or extension\n{% endif %}\n\n**Next Steps:**\n1. Determine if work will be completed before expiry\n2. If not, apply for permit extension immediately\n3. Contact regulatory affairs for guidance\n4. Ensure all work stops if permit expires\n\n**View Permit:** {{ frappe.utils.get_url() }}/app/permit/{{ doc.name }}\n\nBest regards,\nCompliance Team",
+    "recipients": [
+      {
+        "receiver_by_document_field": "requested_by"
+      },
+      {
+        "receiver_by_document_field": "project_manager"
+      },
+      {
+        "receiver_by_role": "Permit Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "frappe.utils.date_diff(doc.end_date, frappe.utils.today()) <= 30 and doc.approval_status == 'Approved'",
+    "property_value": "",
+    "value_changed": ""
+  },
+  {
+    "doctype": "Notification",
+    "name": "Quality Inspection Failed",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Immediately",
+    "event": "Value Change",
+    "document_type": "Quality Inspection",
+    "subject": "Quality Inspection Failed: {{ doc.inspection_title }}",
+    "message": "Dear Team,\n\n🚨 **QUALITY ALERT: Inspection Failed**\n\nQuality inspection \"{{ doc.inspection_title }}\" ({{ doc.name }}) has **FAILED** and requires immediate attention.\n\n**Project:** {{ doc.project_name }}\n**Inspection Type:** {{ doc.inspection_type }}\n**Inspector:** {{ frappe.utils.get_fullname(doc.inspector) }}\n**Inspection Date:** {{ frappe.utils.formatdate(doc.inspection_date) }}\n**Completion Date:** {{ frappe.utils.formatdate(doc.inspection_completed_date) }}\n\n{% if doc.failed_criteria %}\n**Failed Criteria:**\n{{ doc.failed_criteria }}\n{% endif %}\n\n{% if doc.corrective_actions %}\n**Required Corrective Actions:**\n{{ doc.corrective_actions }}\n{% endif %}\n\n**Immediate Actions Required:**\n1. 🛑 Stop all related work immediately\n2. 🔧 Implement corrective measures\n3. 📋 Document all corrections made\n4. 🔍 Schedule re-inspection\n5. 📞 Notify project stakeholders\n\n**Impact Assessment:**\n- Project Timeline: {{ doc.timeline_impact or 'TBD' }}\n- Cost Impact: {{ doc.cost_impact or 'TBD' }}\n- Safety Risk: {{ doc.safety_risk or 'TBD' }}\n\n**View Inspection:** {{ frappe.utils.get_url() }}/app/quality-inspection/{{ doc.name }}\n\nBest regards,\nQuality Assurance Team",
+    "recipients": [
+      {
+        "receiver_by_document_field": "requested_by"
+      },
+      {
+        "receiver_by_document_field": "inspector"
+      },
+      {
+        "receiver_by_document_field": "project_manager"
+      },
+      {
+        "receiver_by_role": "Quality Manager"
+      },
+      {
+        "receiver_by_role": "Fiber Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "",
+    "property_value": "inspection_status",
+    "value_changed": "Failed"
+  },
+  {
+    "doctype": "Notification",
+    "name": "Quality Inspection Passed",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Immediately",
+    "event": "Value Change",
+    "document_type": "Quality Inspection",
+    "subject": "Quality Inspection Passed: {{ doc.inspection_title }}",
+    "message": "Dear Team,\n\n✅ **QUALITY CONFIRMATION: Inspection Passed**\n\nGreat news! Quality inspection \"{{ doc.inspection_title }}\" ({{ doc.name }}) has **PASSED** all requirements.\n\n**Project:** {{ doc.project_name }}\n**Inspection Type:** {{ doc.inspection_type }}\n**Inspector:** {{ frappe.utils.get_fullname(doc.inspector) }}\n**Inspection Date:** {{ frappe.utils.formatdate(doc.inspection_date) }}\n**Completion Date:** {{ frappe.utils.formatdate(doc.inspection_completed_date) }}\n\n{% if doc.quality_score %}\n**Quality Score:** {{ doc.quality_score }}%\n{% endif %}\n\n{% if doc.compliance_standards %}\n**Compliance Standards Met:**\n{{ doc.compliance_standards }}\n{% endif %}\n\n**Summary:**\n- ✅ All quality criteria met\n- ✅ Work meets industry standards\n- ✅ Project can proceed to next phase\n- ✅ No corrective actions required\n\n{% if doc.recommendations %}\n**Recommendations for Future:**\n{{ doc.recommendations }}\n{% endif %}\n\n**Next Steps:**\n1. 📄 File quality certificate\n2. 🎯 Proceed with next project phase\n3. 📊 Update project progress\n4. 📋 Schedule next inspection (if applicable)\n\n**View Inspection:** {{ frappe.utils.get_url() }}/app/quality-inspection/{{ doc.name }}\n\nCongratulations to the entire team!\n\nBest regards,\nQuality Assurance Team",
+    "recipients": [
+      {
+        "receiver_by_document_field": "requested_by"
+      },
+      {
+        "receiver_by_document_field": "inspector"
+      },
+      {
+        "receiver_by_document_field": "project_manager"
+      },
+      {
+        "receiver_by_role": "Fiber Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "",
+    "property_value": "inspection_status",
+    "value_changed": "Passed"
+  },
+  {
+    "doctype": "Notification",
+    "name": "Project Milestone Reached",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Immediately",
+    "event": "Value Change",
+    "document_type": "Project",
+    "subject": "Project Milestone Reached: {{ doc.project_name }}",
+    "message": "Dear Team,\n\n🎉 **MILESTONE ACHIEVEMENT**\n\nProject \"{{ doc.project_name }}\" ({{ doc.name }}) has reached a new milestone!\n\n**Current Phase:** {{ doc.custom_milestone_state }}\n**Project Manager:** {{ frappe.utils.get_fullname(doc.project_manager) }}\n**Progress:** {{ doc.percent_complete }}% complete\n**Expected End Date:** {{ frappe.utils.formatdate(doc.expected_end_date) }}\n\n{% if doc.custom_milestone_state == 'Design Phase' %}\n**Design Phase Milestone:**\n- ✅ Planning phase completed\n- 🎯 Engineering design in progress\n- 📋 Design completion: {{ doc.custom_design_completion or 0 }}%\n\n**Next Steps:**\n1. Complete detailed engineering drawings\n2. Finalize material specifications\n3. Prepare permit applications\n4. Schedule design review meetings\n{% elif doc.custom_milestone_state == 'Permits Pending' %}\n**Permits Phase Milestone:**\n- ✅ Design phase completed\n- 🎯 Permit applications submitted\n- 📋 Permits approved: {{ doc.custom_permits_approved or 0 }}%\n\n**Next Steps:**\n1. Track permit application status\n2. Respond to regulatory queries\n3. Prepare for construction mobilization\n4. Finalize contractor agreements\n{% elif doc.custom_milestone_state == 'Construction' %}\n**Construction Phase Milestone:**\n- ✅ All permits obtained\n- 🎯 Construction work started\n- 📋 Construction progress: {{ doc.percent_complete }}%\n\n**Next Steps:**\n1. Monitor daily construction progress\n2. Ensure safety compliance\n3. Coordinate material deliveries\n4. Schedule quality inspections\n{% elif doc.custom_milestone_state == 'Testing' %}\n**Testing Phase Milestone:**\n- ✅ Construction completed\n- 🎯 Testing and commissioning started\n- 📋 Testing completion: {{ doc.custom_testing_completion or 0 }}%\n\n**Next Steps:**\n1. Complete end-to-end testing\n2. Document test results\n3. Obtain final approvals\n4. Prepare for project handover\n{% elif doc.custom_milestone_state == 'Completed' %}\n**Project Completion Milestone:**\n- ✅ All work completed successfully\n- ✅ All tests passed\n- ✅ Project officially closed\n- 🎯 **100% COMPLETE**\n\n**Achievements:**\n- Project delivered on time\n- Quality standards met\n- All permits and approvals obtained\n- Team performance excellent\n\n**Celebration Time! 🎊**\n{% endif %}\n\n**Project Statistics:**\n- Start Date: {{ frappe.utils.formatdate(doc.expected_start_date) }}\n- Current Progress: {{ doc.percent_complete }}%\n- Team Members: {{ doc.custom_team_size or 'TBD' }}\n- Budget Utilization: {{ doc.custom_budget_utilization or 'TBD' }}%\n\n**View Project:** {{ frappe.utils.get_url() }}/app/project/{{ doc.name }}\n\nKeep up the excellent work!\n\nBest regards,\nProject Management Office",
+    "recipients": [
+      {
+        "receiver_by_document_field": "project_manager"
+      },
+      {
+        "receiver_by_document_field": "owner"
+      },
+      {
+        "receiver_by_role": "Fiber Manager"
+      },
+      {
+        "receiver_by_role": "Project Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "",
+    "property_value": "custom_milestone_state",
+    "value_changed": ""
+  },
+  {
+    "doctype": "Notification",
+    "name": "Project Overdue Alert",
+    "enabled": 1,
+    "channel": "Email",
+    "frequency": "Daily",
+    "event": "Custom",
+    "method": "fiber_construction_ext.automation.project_notifications.project_overdue_alert",
+    "document_type": "Project",
+    "subject": "Project Overdue Alert: {{ doc.project_name }}",
+    "message": "Dear {{ frappe.utils.get_fullname(doc.project_manager) }},\n\n⚠️ **PROJECT OVERDUE ALERT**\n\nProject \"{{ doc.project_name }}\" ({{ doc.name }}) is **{{ (frappe.utils.date_diff(frappe.utils.today(), doc.expected_end_date)) }} days overdue**.\n\n**Project Details:**\n- Expected End Date: {{ frappe.utils.formatdate(doc.expected_end_date) }}\n- Current Progress: {{ doc.percent_complete }}%\n- Current Phase: {{ doc.custom_milestone_state or doc.status }}\n- Days Overdue: {{ frappe.utils.date_diff(frappe.utils.today(), doc.expected_end_date) }}\n\n{% if frappe.utils.date_diff(frappe.utils.today(), doc.expected_end_date) <= 7 %}\n📅 **Recently Overdue** - Immediate action required\n{% elif frappe.utils.date_diff(frappe.utils.today(), doc.expected_end_date) <= 30 %}\n🚨 **Significantly Overdue** - Escalation may be required\n{% else %}\n🚨 **CRITICAL DELAY** - Executive attention needed\n{% endif %}\n\n**Required Actions:**\n1. 📊 Update project timeline and milestones\n2. 🔍 Identify and resolve blocking issues\n3. 👥 Communicate with stakeholders\n4. 📈 Implement recovery plan\n5. 📝 Document delays and mitigation measures\n\n**Escalation Protocol:**\n{% if frappe.utils.date_diff(frappe.utils.today(), doc.expected_end_date) > 30 %}\n- Executive team has been notified\n- Project review meeting required within 48 hours\n- Recovery plan must be submitted within 5 days\n{% endif %}\n\n**Support Available:**\n- Project Management Office\n- Resource allocation assistance\n- Risk management consultation\n\n**View Project:** {{ frappe.utils.get_url() }}/app/project/{{ doc.name }}\n\nPlease take immediate action to address this delay.\n\nBest regards,\nProject Management Office",
+    "recipients": [
+      {
+        "receiver_by_document_field": "project_manager"
+      },
+      {
+        "receiver_by_role": "Fiber Manager"
+      },
+      {
+        "receiver_by_role": "System Manager"
+      }
+    ],
+    "is_standard": 1,
+    "condition": "frappe.utils.date_diff(frappe.utils.today(), doc.expected_end_date) > 0 and doc.status not in ['Completed', 'Cancelled']",
+    "property_value": "",
+    "value_changed": ""
+  }
+]
+
+

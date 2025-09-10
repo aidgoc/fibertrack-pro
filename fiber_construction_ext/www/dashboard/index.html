@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiber Construction Dashboard</title>
+    
+    <!-- Frappe UI CSS -->
+    <link rel="stylesheet" href="/assets/frappe/css/frappe-web.css">
+    <link rel="stylesheet" href="/assets/frappe/css/desk.min.css">
+    
+    <!-- Leaflet CSS for mapping -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom Dashboard CSS -->
+    <link rel="stylesheet" href="/assets/fiber_construction_ext/css/dashboard.css">
+    
+    <!-- Vue 3 and dependencies -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/@vue/reactivity@3/dist/reactivity.global.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom styles -->
+    <style>
+        .dashboard-container {
+            height: 100vh;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        
+        .map-container {
+            height: calc(100vh - 60px);
+            position: relative;
+        }
+        
+        .filters-panel {
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .project-marker {
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .marker-planning { background-color: #ffc107; }
+        .marker-working { background-color: #007bff; }
+        .marker-completed { background-color: #28a745; }
+        .marker-on-hold { background-color: #dc3545; }
+        
+        .project-popup {
+            min-width: 300px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .sidebar {
+            width: 350px;
+            height: 100%;
+            background: white;
+            border-right: 1px solid #e9ecef;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .main-content {
+            flex: 1;
+            position: relative;
+        }
+        
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="fiber-dashboard" class="dashboard-container">
+        <!-- Dashboard will be mounted here -->
+    </div>
+    
+    <!-- Frappe framework integration -->
+    <script>
+        // Initialize Frappe context
+        window.frappe = window.frappe || {};
+        frappe.ready(() => {
+            // Dashboard will initialize here
+        });
+    </script>
+    
+    <!-- Dashboard Vue component -->
+    <script src="/assets/fiber_construction_ext/js/dashboard.js"></script>
+    
+    <!-- Mobile enhancements -->
+    <script src="/assets/fiber_construction_ext/js/dashboard-mobile.js"></script>
+</body>
+</html>

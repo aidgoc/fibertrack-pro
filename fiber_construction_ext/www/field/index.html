@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Fiber Field App</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1f2937">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FiberField">
+    <meta name="msapplication-TileColor" content="#1f2937">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/field/manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/fiber_construction_ext/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/fiber_construction_ext/icons/icon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/fiber_construction_ext/icons/icon-180x180.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Vue.js 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <!-- Heroicons for Vue -->
+    <script type="module">
+        import { 
+            CameraIcon,
+            DocumentTextIcon,
+            MapPinIcon,
+            ClockIcon,
+            CheckCircleIcon,
+            ExclamationTriangleIcon,
+            WifiIcon,
+            CloudArrowUpIcon,
+            UserIcon,
+            Cog6ToothIcon,
+            ArrowPathIcon,
+            PlusIcon,
+            ChevronRightIcon,
+            ChevronLeftIcon
+        } from 'https://unpkg.com/@heroicons/vue@2.0.18/24/outline/index.js';
+        
+        window.HeroIcons = {
+            CameraIcon,
+            DocumentTextIcon,
+            MapPinIcon,
+            ClockIcon,
+            CheckCircleIcon,
+            ExclamationTriangleIcon,
+            WifiIcon,
+            CloudArrowUpIcon,
+            UserIcon,
+            Cog6ToothIcon,
+            ArrowPathIcon,
+            PlusIcon,
+            ChevronRightIcon,
+            ChevronLeftIcon
+        };
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Custom scrollbar for mobile */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+        
+        /* Prevent zoom on double tap */
+        * {
+            touch-action: manipulation;
+        }
+        
+        /* Safe area for devices with notches */
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Loading animation */
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Slide animations */
+        .slide-enter-active, .slide-leave-active {
+            transition: transform 0.3s ease;
+        }
+        
+        .slide-enter-from {
+            transform: translateX(100%);
+        }
+        
+        .slide-leave-to {
+            transform: translateX(-100%);
+        }
+        
+        /* Camera preview */
+        #camera-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Offline indicator */
+        .offline-banner {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+            animation: pulse 2s infinite;
+        }
+        
+        /* Status badges */
+        .status-open { @apply bg-yellow-100 text-yellow-800; }
+        .status-working { @apply bg-blue-100 text-blue-800; }
+        .status-completed { @apply bg-green-100 text-green-800; }
+        .status-on-hold { @apply bg-red-100 text-red-800; }
+        
+        /* Touch feedback */
+        .touch-feedback:active {
+            transform: scale(0.98);
+            transition: transform 0.1s;
+        }
+        
+        /* Photo grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+        }
+        
+        /* Form styling */
+        .form-input {
+            @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+        }
+        
+        .form-textarea {
+            @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none;
+        }
+        
+        /* Bottom sheet */
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 50;
+        }
+        
+        .bottom-sheet.open {
+            transform: translateY(0);
+        }
+        
+        /* Progress bar */
+        .progress-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- PWA Installation Banner -->
+    <div id="install-banner" class="hidden fixed top-0 left-0 right-0 bg-primary-600 text-white p-3 z-50 safe-area-top">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                </svg>
+                <span class="text-sm font-medium">Install Fiber Field App</span>
+            </div>
+            <div class="flex space-x-2">
+                <button id="install-app" class="text-sm bg-white text-primary-600 px-3 py-1 rounded font-medium">
+                    Install
+                </button>
+                <button id="dismiss-banner" class="text-sm text-white">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App Container -->
+    <div id="field-app" class="min-h-screen">
+        <!-- App will be mounted here -->
+    </div>
+    
+    <!-- App Configuration -->
+    <script>
+        // App configuration from server
+        window.appConfig = {{ app_config | tojson | safe }};
+        
+        // PWA installation logic
+        let deferredPrompt;
+        let installBanner = document.getElementById('install-banner');
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBanner.classList.remove('hidden');
+        });
+        
+        document.getElementById('install-app').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log('PWA install outcome:', outcome);
+                deferredPrompt = null;
+                installBanner.classList.add('hidden');
+            }
+        });
+        
+        document.getElementById('dismiss-banner').addEventListener('click', () => {
+            installBanner.classList.add('hidden');
+        });
+        
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('PWA was installed');
+            installBanner.classList.add('hidden');
+        });
+        
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/field/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+        
+        // Handle online/offline status
+        window.addEventListener('online', () => {
+            console.log('App is online');
+            if (window.fieldApp && window.fieldApp.setOnlineStatus) {
+                window.fieldApp.setOnlineStatus(true);
+            }
+        });
+        
+        window.addEventListener('offline', () => {
+            console.log('App is offline');
+            if (window.fieldApp && window.fieldApp.setOnlineStatus) {
+                window.fieldApp.setOnlineStatus(false);
+            }
+        });
+    </script>
+    
+    <!-- Offline Storage -->
+    <script src="/assets/fiber_construction_ext/js/offline-storage.js"></script>
+    
+    <!-- Main App Component -->
+    <script src="/assets/fiber_construction_ext/js/field-app.js"></script>
+    
+    <!-- Initialize App -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.FiberFieldApp) {
+                window.fieldApp = Vue.createApp(window.FiberFieldApp).mount('#field-app');
+            }
+        });
+    </script>
+</body>
+</html>
+
+

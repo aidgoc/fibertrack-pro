@@ -1,0 +1,417 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-01-01 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee_id",
+  "full_name",
+  "crew_role",
+  "column_break_1",
+  "status",
+  "employment_type",
+  "hire_date",
+  "section_break_1",
+  "contact_information_section",
+  "email",
+  "phone_number",
+  "emergency_contact",
+  "column_break_2",
+  "address",
+  "city",
+  "state",
+  "postal_code",
+  "section_break_2",
+  "skills_and_certifications",
+  "primary_skills",
+  "certifications",
+  "equipment_authorized",
+  "column_break_3",
+  "safety_training",
+  "training_expiry_date",
+  "safety_score",
+  "section_break_3",
+  "current_assignments",
+  "current_project",
+  "current_tasks",
+  "column_break_4",
+  "availability_status",
+  "next_available_date",
+  "hourly_rate",
+  "section_break_4",
+  "performance_metrics",
+  "tasks_completed",
+  "average_rating",
+  "total_hours_worked",
+  "column_break_5",
+  "projects_worked",
+  "incidents_reported",
+  "safety_violations",
+  "section_break_5",
+  "crew_photos",
+  "section_break_6",
+  "notes",
+  "supervisor_notes",
+  "section_break_7",
+  "created_by",
+  "created_date",
+  "modified_by",
+  "modified_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "CREW-.YYYY.-\nEMP-.YYYY.-\nTECH-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee_id",
+   "fieldtype": "Data",
+   "label": "Employee ID",
+   "unique": 1
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "crew_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Crew Role",
+   "options": "Crew Leader\nFiber Technician\nSplicer\nInstaller\nSurveyor\nEquipment Operator\nSafety Officer\nApprentice\nHelper\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nInactive\nOn Leave\nTerminated\nSuspended",
+   "reqd": 1,
+   "default": "Active"
+  },
+  {
+   "fieldname": "employment_type",
+   "fieldtype": "Select",
+   "label": "Employment Type",
+   "options": "Full-time\nPart-time\nContract\nTemporary\nConsultant"
+  },
+  {
+   "fieldname": "hire_date",
+   "fieldtype": "Date",
+   "label": "Hire Date"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "contact_information_section",
+   "fieldtype": "Section Break",
+   "label": "Contact Information"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "emergency_contact",
+   "fieldtype": "Data",
+   "label": "Emergency Contact",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State/Province"
+  },
+  {
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Skills & Certifications"
+  },
+  {
+   "fieldname": "primary_skills",
+   "fieldtype": "Small Text",
+   "label": "Primary Skills"
+  },
+  {
+   "fieldname": "certifications",
+   "fieldtype": "Table",
+   "label": "Certifications",
+   "options": "Crew Certification"
+  },
+  {
+   "fieldname": "equipment_authorized",
+   "fieldtype": "Small Text",
+   "label": "Authorized Equipment"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "safety_training",
+   "fieldtype": "Small Text",
+   "label": "Safety Training"
+  },
+  {
+   "fieldname": "training_expiry_date",
+   "fieldtype": "Date",
+   "label": "Training Expiry Date"
+  },
+  {
+   "fieldname": "safety_score",
+   "fieldtype": "Percent",
+   "label": "Safety Score",
+   "precision": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Current Status"
+  },
+  {
+   "fieldname": "current_assignments",
+   "fieldtype": "Table",
+   "label": "Current Assignments",
+   "options": "Crew Assignment"
+  },
+  {
+   "fieldname": "current_project",
+   "fieldtype": "Link",
+   "label": "Current Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "current_tasks",
+   "fieldtype": "Small Text",
+   "label": "Current Tasks"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "availability_status",
+   "fieldtype": "Select",
+   "label": "Availability Status",
+   "options": "Available\nAssigned\nOn Leave\nSick\nTraining\nUnavailable"
+  },
+  {
+   "fieldname": "next_available_date",
+   "fieldtype": "Date",
+   "label": "Next Available Date"
+  },
+  {
+   "fieldname": "hourly_rate",
+   "fieldtype": "Currency",
+   "label": "Hourly Rate"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Performance Metrics"
+  },
+  {
+   "fieldname": "tasks_completed",
+   "fieldtype": "Int",
+   "label": "Tasks Completed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_rating",
+   "fieldtype": "Float",
+   "label": "Average Rating",
+   "precision": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_hours_worked",
+   "fieldtype": "Float",
+   "label": "Total Hours Worked",
+   "precision": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "projects_worked",
+   "fieldtype": "Int",
+   "label": "Projects Worked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "incidents_reported",
+   "fieldtype": "Int",
+   "label": "Incidents Reported",
+   "read_only": 1
+  },
+  {
+   "fieldname": "safety_violations",
+   "fieldtype": "Int",
+   "label": "Safety Violations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Photos"
+  },
+  {
+   "fieldname": "crew_photos",
+   "fieldtype": "Table",
+   "label": "Crew Photos",
+   "options": "Crew Photo"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "General Notes"
+  },
+  {
+   "fieldname": "supervisor_notes",
+   "fieldtype": "Text Editor",
+   "label": "Supervisor Notes"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "System Information"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_date",
+   "fieldtype": "Datetime",
+   "label": "Created Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_by",
+   "fieldtype": "Link",
+   "label": "Modified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_date",
+   "fieldtype": "Datetime",
+   "label": "Modified Date",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Crew Member",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Project Manager",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee"
+  }
+ ],
+ "search_fields": "full_name,employee_id,crew_role,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}
+
+

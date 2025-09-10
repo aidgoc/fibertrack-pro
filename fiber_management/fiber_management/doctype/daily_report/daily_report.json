@@ -1,0 +1,456 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-01-01 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "report_date",
+  "project",
+  "fiber_route",
+  "column_break_1",
+  "reporting_person",
+  "shift",
+  "weather_conditions",
+  "section_break_1",
+  "work_summary",
+  "work_completed",
+  "section_break_2",
+  "crew_members_present",
+  "section_break_3",
+  "activities_completed",
+  "section_break_4",
+  "materials_used",
+  "section_break_5",
+  "equipment_used",
+  "section_break_6",
+  "work_progress",
+  "total_fiber_installed",
+  "total_distance_covered",
+  "column_break_2",
+  "hours_worked",
+  "overtime_hours",
+  "completion_percentage",
+  "section_break_7",
+  "safety_incidents",
+  "environmental_observations",
+  "column_break_3",
+  "quality_checks_performed",
+  "issues_encountered",
+  "delays_experienced",
+  "section_break_8",
+  "photos_taken",
+  "section_break_9",
+  "weather_details",
+  "temperature",
+  "humidity",
+  "wind_speed",
+  "column_break_4",
+  "visibility",
+  "precipitation",
+  "work_impact",
+  "section_break_10",
+  "next_day_plan",
+  "required_materials",
+  "required_equipment",
+  "column_break_5",
+  "crew_requirements",
+  "special_instructions",
+  "anticipated_challenges",
+  "section_break_11",
+  "supervisor_notes",
+  "management_attention",
+  "section_break_12",
+  "created_by",
+  "created_date",
+  "modified_by",
+  "modified_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "DR-.YYYY.-.MM.-.DD.-\nREPORT-.YYYY.-\nDAILY-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Report Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fiber_route",
+   "fieldtype": "Link",
+   "label": "Fiber Route",
+   "options": "Fiber Route"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reporting_person",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reporting Person",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "Day Shift\nEvening Shift\nNight Shift\n24 Hour\nOther"
+  },
+  {
+   "fieldname": "weather_conditions",
+   "fieldtype": "Select",
+   "label": "Weather Conditions",
+   "options": "Clear\nPartly Cloudy\nCloudy\nRain\nHeavy Rain\nSnow\nFog\nWind\nStorm\nOther"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Work Summary"
+  },
+  {
+   "fieldname": "work_summary",
+   "fieldtype": "Text Editor",
+   "label": "Work Summary"
+  },
+  {
+   "fieldname": "work_completed",
+   "fieldtype": "Text",
+   "label": "Work Completed"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Crew Information"
+  },
+  {
+   "fieldname": "crew_members_present",
+   "fieldtype": "Table",
+   "label": "Crew Members Present",
+   "options": "Daily Report Crew"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Activities"
+  },
+  {
+   "fieldname": "activities_completed",
+   "fieldtype": "Table",
+   "label": "Activities Completed",
+   "options": "Daily Report Activity"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Materials & Equipment"
+  },
+  {
+   "fieldname": "materials_used",
+   "fieldtype": "Table",
+   "label": "Materials Used",
+   "options": "Daily Report Material"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "equipment_used",
+   "fieldtype": "Table",
+   "label": "Equipment Used",
+   "options": "Daily Report Equipment"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Progress Metrics"
+  },
+  {
+   "fieldname": "work_progress",
+   "fieldtype": "Section Break",
+   "label": "Work Progress"
+  },
+  {
+   "fieldname": "total_fiber_installed",
+   "fieldtype": "Float",
+   "label": "Total Fiber Installed (km)",
+   "precision": 3
+  },
+  {
+   "fieldname": "total_distance_covered",
+   "fieldtype": "Float",
+   "label": "Total Distance Covered (km)",
+   "precision": 3
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hours_worked",
+   "fieldtype": "Float",
+   "label": "Hours Worked",
+   "precision": 2
+  },
+  {
+   "fieldname": "overtime_hours",
+   "fieldtype": "Float",
+   "label": "Overtime Hours",
+   "precision": 2
+  },
+  {
+   "fieldname": "completion_percentage",
+   "fieldtype": "Percent",
+   "label": "Daily Completion %",
+   "precision": 2
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Safety & Quality"
+  },
+  {
+   "fieldname": "safety_incidents",
+   "fieldtype": "Table",
+   "label": "Safety Incidents",
+   "options": "Safety Incident"
+  },
+  {
+   "fieldname": "environmental_observations",
+   "fieldtype": "Text",
+   "label": "Environmental Observations"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quality_checks_performed",
+   "fieldtype": "Small Text",
+   "label": "Quality Checks Performed"
+  },
+  {
+   "fieldname": "issues_encountered",
+   "fieldtype": "Text",
+   "label": "Issues Encountered"
+  },
+  {
+   "fieldname": "delays_experienced",
+   "fieldtype": "Text",
+   "label": "Delays Experienced"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Documentation"
+  },
+  {
+   "fieldname": "photos_taken",
+   "fieldtype": "Table",
+   "label": "Photos Taken",
+   "options": "Daily Report Photo"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Weather Details"
+  },
+  {
+   "fieldname": "weather_details",
+   "fieldtype": "Section Break",
+   "label": "Weather Details"
+  },
+  {
+   "fieldname": "temperature",
+   "fieldtype": "Data",
+   "label": "Temperature (°C)"
+  },
+  {
+   "fieldname": "humidity",
+   "fieldtype": "Percent",
+   "label": "Humidity (%)"
+  },
+  {
+   "fieldname": "wind_speed",
+   "fieldtype": "Data",
+   "label": "Wind Speed (km/h)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visibility",
+   "fieldtype": "Data",
+   "label": "Visibility (km)"
+  },
+  {
+   "fieldname": "precipitation",
+   "fieldtype": "Data",
+   "label": "Precipitation (mm)"
+  },
+  {
+   "fieldname": "work_impact",
+   "fieldtype": "Select",
+   "label": "Weather Impact on Work",
+   "options": "No Impact\nMinor Delay\nMajor Delay\nWork Stopped\nWork Postponed"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Next Day Planning"
+  },
+  {
+   "fieldname": "next_day_plan",
+   "fieldtype": "Text Editor",
+   "label": "Next Day Plan"
+  },
+  {
+   "fieldname": "required_materials",
+   "fieldtype": "Small Text",
+   "label": "Required Materials"
+  },
+  {
+   "fieldname": "required_equipment",
+   "fieldtype": "Small Text",
+   "label": "Required Equipment"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "crew_requirements",
+   "fieldtype": "Small Text",
+   "label": "Crew Requirements"
+  },
+  {
+   "fieldname": "special_instructions",
+   "fieldtype": "Text",
+   "label": "Special Instructions"
+  },
+  {
+   "fieldname": "anticipated_challenges",
+   "fieldtype": "Text",
+   "label": "Anticipated Challenges"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Management Notes"
+  },
+  {
+   "fieldname": "supervisor_notes",
+   "fieldtype": "Text Editor",
+   "label": "Supervisor Notes"
+  },
+  {
+   "fieldname": "management_attention",
+   "fieldtype": "Text",
+   "label": "Items Requiring Management Attention"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "System Information"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_date",
+   "fieldtype": "Datetime",
+   "label": "Created Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_by",
+   "fieldtype": "Link",
+   "label": "Modified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_date",
+   "fieldtype": "Datetime",
+   "label": "Modified Date",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Daily Report",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Project Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "write": 1
+  }
+ ],
+ "search_fields": "report_date,project,reporting_person",
+ "sort_field": "report_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "report_date",
+ "track_changes": 1
+}
+
+

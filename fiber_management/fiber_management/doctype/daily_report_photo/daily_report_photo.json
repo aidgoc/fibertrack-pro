@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "photo_title",
+  "photo_description",
+  "column_break_1",
+  "photo_file",
+  "photo_time",
+  "section_break_1",
+  "latitude",
+  "longitude",
+  "column_break_2",
+  "taken_by",
+  "photo_category"
+ ],
+ "fields": [
+  {
+   "fieldname": "photo_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Photo Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "photo_description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo_file",
+   "fieldtype": "Attach Image",
+   "in_list_view": 1,
+   "label": "Photo File",
+   "reqd": 1
+  },
+  {
+   "fieldname": "photo_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Photo Time"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "taken_by",
+   "fieldtype": "Link",
+   "label": "Taken By",
+   "options": "User"
+  },
+  {
+   "fieldname": "photo_category",
+   "fieldtype": "Select",
+   "label": "Photo Category",
+   "options": "Work Progress\nCompleted Work\nSafety\nEquipment\nMaterials\nIssue/Problem\nBefore Work\nAfter Work\nOther"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Daily Report Photo",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "photo_time",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
+
+

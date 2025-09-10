@@ -1,0 +1,531 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-01-01 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "permit_name",
+  "project",
+  "permit_type",
+  "column_break_1",
+  "status",
+  "priority",
+  "urgency_level",
+  "section_break_1",
+  "permit_description",
+  "work_description",
+  "section_break_2",
+  "issuing_authority",
+  "authority_contact",
+  "permit_number",
+  "column_break_2",
+  "application_date",
+  "approval_date",
+  "issue_date",
+  "expiry_date",
+  "section_break_3",
+  "location_details",
+  "work_location",
+  "latitude",
+  "longitude",
+  "column_break_3",
+  "affected_area",
+  "environmental_impact",
+  "traffic_impact",
+  "section_break_4",
+  "permit_conditions",
+  "special_requirements",
+  "safety_requirements",
+  "column_break_4",
+  "working_hours",
+  "restricted_dates",
+  "noise_restrictions",
+  "section_break_5",
+  "application_fee",
+  "permit_fee",
+  "bond_amount",
+  "currency",
+  "column_break_5",
+  "payment_status",
+  "payment_date",
+  "receipt_number",
+  "section_break_6",
+  "permit_documents",
+  "section_break_7",
+  "compliance_requirements",
+  "inspection_required",
+  "inspection_date",
+  "inspector_name",
+  "column_break_6",
+  "compliance_status",
+  "violations_noted",
+  "corrective_actions",
+  "section_break_8",
+  "renewal_required",
+  "renewal_date",
+  "renewal_fee",
+  "column_break_7",
+  "assigned_to",
+  "responsible_person",
+  "contact_person",
+  "section_break_9",
+  "notes",
+  "internal_comments",
+  "section_break_10",
+  "created_by",
+  "created_date",
+  "modified_by",
+  "modified_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "PERMIT-.YYYY.-\nREG-.YYYY.-\nLIC-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "permit_name",
+   "fieldtype": "Data",
+   "label": "Permit Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "permit_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Permit Type",
+   "options": "Excavation\nRight of Way\nEnvironmental\nBuilding\nTraffic Control\nUtility Crossing\nRoad Closure\nTrench\nBoring\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nSubmitted\nUnder Review\nApproved\nIssued\nActive\nExpired\nRejected\nCancelled\nRenewed",
+   "reqd": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "urgency_level",
+   "fieldtype": "Select",
+   "label": "Urgency Level",
+   "options": "Normal\nUrgent\nEmergency"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Permit Details"
+  },
+  {
+   "fieldname": "permit_description",
+   "fieldtype": "Text Editor",
+   "label": "Permit Description"
+  },
+  {
+   "fieldname": "work_description",
+   "fieldtype": "Text Editor",
+   "label": "Work Description"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Authority & Timeline"
+  },
+  {
+   "fieldname": "issuing_authority",
+   "fieldtype": "Data",
+   "label": "Issuing Authority",
+   "reqd": 1
+  },
+  {
+   "fieldname": "authority_contact",
+   "fieldtype": "Data",
+   "label": "Authority Contact"
+  },
+  {
+   "fieldname": "permit_number",
+   "fieldtype": "Data",
+   "label": "Permit Number"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_date",
+   "fieldtype": "Date",
+   "label": "Approval Date"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Location Information"
+  },
+  {
+   "fieldname": "location_details",
+   "fieldtype": "Section Break",
+   "label": "Location Details"
+  },
+  {
+   "fieldname": "work_location",
+   "fieldtype": "Small Text",
+   "label": "Work Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": 8
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "affected_area",
+   "fieldtype": "Data",
+   "label": "Affected Area (sq m)"
+  },
+  {
+   "fieldname": "environmental_impact",
+   "fieldtype": "Select",
+   "label": "Environmental Impact",
+   "options": "None\nMinimal\nModerate\nSignificant"
+  },
+  {
+   "fieldname": "traffic_impact",
+   "fieldtype": "Select",
+   "label": "Traffic Impact",
+   "options": "None\nMinimal\nLane Closure\nFull Closure\nDetour Required"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Permit Conditions"
+  },
+  {
+   "fieldname": "permit_conditions",
+   "fieldtype": "Text Editor",
+   "label": "Permit Conditions"
+  },
+  {
+   "fieldname": "special_requirements",
+   "fieldtype": "Text",
+   "label": "Special Requirements"
+  },
+  {
+   "fieldname": "safety_requirements",
+   "fieldtype": "Text",
+   "label": "Safety Requirements"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "working_hours",
+   "fieldtype": "Data",
+   "label": "Allowed Working Hours"
+  },
+  {
+   "fieldname": "restricted_dates",
+   "fieldtype": "Small Text",
+   "label": "Restricted Dates"
+  },
+  {
+   "fieldname": "noise_restrictions",
+   "fieldtype": "Data",
+   "label": "Noise Restrictions (dB)"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Financial Information"
+  },
+  {
+   "fieldname": "application_fee",
+   "fieldtype": "Currency",
+   "label": "Application Fee"
+  },
+  {
+   "fieldname": "permit_fee",
+   "fieldtype": "Currency",
+   "label": "Permit Fee"
+  },
+  {
+   "fieldname": "bond_amount",
+   "fieldtype": "Currency",
+   "label": "Bond Amount"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "default": "USD"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "Pending\nPaid\nPartial\nRefunded\nWaived"
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment Date"
+  },
+  {
+   "fieldname": "receipt_number",
+   "fieldtype": "Data",
+   "label": "Receipt Number"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Permit Documents"
+  },
+  {
+   "fieldname": "permit_documents",
+   "fieldtype": "Table",
+   "label": "Permit Documents",
+   "options": "Permit Document"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Compliance & Inspection"
+  },
+  {
+   "fieldname": "compliance_requirements",
+   "fieldtype": "Text",
+   "label": "Compliance Requirements"
+  },
+  {
+   "fieldname": "inspection_required",
+   "fieldtype": "Check",
+   "label": "Inspection Required"
+  },
+  {
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "label": "Inspection Date"
+  },
+  {
+   "fieldname": "inspector_name",
+   "fieldtype": "Data",
+   "label": "Inspector Name"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "compliance_status",
+   "fieldtype": "Select",
+   "label": "Compliance Status",
+   "options": "Compliant\nNon-Compliant\nPartial\nUnder Review\nNot Applicable"
+  },
+  {
+   "fieldname": "violations_noted",
+   "fieldtype": "Small Text",
+   "label": "Violations Noted"
+  },
+  {
+   "fieldname": "corrective_actions",
+   "fieldtype": "Text",
+   "label": "Corrective Actions"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Renewal Information"
+  },
+  {
+   "fieldname": "renewal_required",
+   "fieldtype": "Check",
+   "label": "Renewal Required"
+  },
+  {
+   "fieldname": "renewal_date",
+   "fieldtype": "Date",
+   "label": "Renewal Date"
+  },
+  {
+   "fieldname": "renewal_fee",
+   "fieldtype": "Currency",
+   "label": "Renewal Fee"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User"
+  },
+  {
+   "fieldname": "responsible_person",
+   "fieldtype": "Data",
+   "label": "Responsible Person"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "internal_comments",
+   "fieldtype": "Text Editor",
+   "label": "Internal Comments"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "System Information"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_date",
+   "fieldtype": "Datetime",
+   "label": "Created Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_by",
+   "fieldtype": "Link",
+   "label": "Modified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modified_date",
+   "fieldtype": "Datetime",
+   "label": "Modified Date",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Permit",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Project Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "write": 1
+  }
+ ],
+ "search_fields": "permit_name,project,status,permit_type,issuing_authority",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "permit_name",
+ "track_changes": 1
+}
+
+

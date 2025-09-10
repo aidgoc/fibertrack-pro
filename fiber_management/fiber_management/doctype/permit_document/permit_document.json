@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_name",
+  "document_type",
+  "column_break_1",
+  "document_file",
+  "upload_date",
+  "section_break_1",
+  "document_description",
+  "column_break_2",
+  "required_document",
+  "document_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Document Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Document Type",
+   "options": "Application Form\nTechnical Drawings\nSite Plan\nEnvironmental Impact\nInsurance Certificate\nBond Certificate\nApproval Letter\nInspection Report\nCompliance Certificate\nOther"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_file",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Document File",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upload_date",
+   "fieldtype": "Date",
+   "label": "Upload Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "document_description",
+   "fieldtype": "Small Text",
+   "label": "Document Description"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "required_document",
+   "fieldtype": "Check",
+   "label": "Required Document"
+  },
+  {
+   "fieldname": "document_status",
+   "fieldtype": "Select",
+   "label": "Document Status",
+   "options": "Draft\nSubmitted\nApproved\nRejected\nExpired",
+   "default": "Draft"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fiber Management",
+ "name": "Permit Document",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "upload_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+
+
