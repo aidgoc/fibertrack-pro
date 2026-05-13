@@ -7,15 +7,15 @@ This guide provides step-by-step instructions for installing and setting up the 
 ### System Requirements
 
 - **Operating System**: Linux (Ubuntu 18.04+, CentOS 7+), macOS, or Windows with WSL
-- **Python**: 3.7 or higher
-- **Node.js**: 14.x or higher
+- **Python**: 3.8 or higher
+- **Node.js**: 18.x or higher
 - **Database**: MariaDB 10.3+ or MySQL 8.0+
 - **Memory**: Minimum 4GB RAM (8GB recommended)
 - **Storage**: Minimum 10GB free space
 
 ### Required Software
 
-1. **Frappe Framework** (version 13 or higher)
+1. **Frappe Framework** (version 16 or higher)
 2. **ERPNext** (optional, for enhanced functionality)
 3. **Git** (for version control)
 4. **Redis** (for caching and queuing)
@@ -34,7 +34,7 @@ sudo apt install -y python3-dev python3-pip python3-venv \
     redis-server nginx git curl
 
 # Install Node.js
-curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 # Install yarn
@@ -44,7 +44,7 @@ npm install -g yarn
 pip3 install frappe-bench
 
 # Initialize bench
-bench init fiber-bench --frappe-branch version-13
+bench init fiber-bench --frappe-branch version-16
 cd fiber-bench
 ```
 

@@ -1,4 +1,5 @@
 from . import __version__ as app_version
+from frappe import _
 
 app_name = "fiber_construction_ext"
 app_title = "Fiber Construction Ext"
@@ -6,6 +7,8 @@ app_publisher = "Your Company"
 app_description = "Fiber Optic Construction Management Extension"
 app_email = "admin@yourcompany.com"
 app_license = "MIT"
+app_version = "1.0.0"
+frappe_version = "16.0.0"
 
 # Includes in <head>
 # ------------------
@@ -241,7 +244,16 @@ scheduler_events = {
 # It is enabled by default in the latest version of Frappe
 # Type checking is also done in the CI workflows
 # For backwards compatibility, you can disable type annotation updates
-# type_annotations = True
+type_annotations = True
+
+# Enable new v16 features
+enable_api_v2 = True
+enable_realtime_events = True
+enable_background_jobs = True
+
+# Deprecated features disabled
+doc_events_old_format = False
+legacy_permissions = False
 
 # Website Route Rules
 # --------------------
