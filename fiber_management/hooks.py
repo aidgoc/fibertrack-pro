@@ -8,6 +8,21 @@ app_icon = "octicon octicon-file-directory"
 app_color = "grey"
 app_email = "support@yourcompany.com"
 app_license = "MIT"
+app_version = "1.0.0"
+frappe_version = "16.0.0"
+required_apps = ["frappe"]
+
+# v16 feature flags
+enable_api_v2 = True
+enable_realtime_events = True
+enable_background_jobs = True
+
+# Deprecated behavior disabled
+doc_events_old_format = False
+legacy_permissions = False
+
+# Type annotations are enabled by default in Frappe v16
+type_annotations = True
 
 # Includes in <head>
 # ------------------
